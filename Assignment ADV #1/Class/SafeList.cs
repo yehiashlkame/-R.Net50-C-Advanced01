@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Text;
 
 namespace Assignment_ADV__1.Class
-    
+
 
 {
-    internal class SafeList <T>
+    internal class SafeList<T>
     {
 
         List<T> items = new List<T>();
@@ -20,4 +20,6 @@ namespace Assignment_ADV__1.Class
 
             return items[index];
         }
+    }
+
 }

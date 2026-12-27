@@ -14,4 +14,11 @@ namespace Assignment_ADV__1.Class
         public Dog Get() { return new Dog(); }
     }
 
+    interface IConsumer<in T>
+    {
+        void Consume(T item);    
+                                  
+    }
+
+
 }

@@ -1,4 +1,5 @@
 ﻿using Assignment_ADV__1.Class;
+using System.Runtime.InteropServices.Marshalling;
 
 namespace Assignment_ADV__1
 {
@@ -59,6 +60,17 @@ namespace Assignment_ADV__1
             Console.WriteLine("--------------------------");
 
             #region Q5
+            static T FindMax<T>(T a, T b)
+            where T : IComparable<T>
+            {
+                if (a.CompareTo(b) > 0)
+                    return a;
+
+                return b;
+            }
+
+            Console.WriteLine(FindMax(10, 20));
+
 
             #endregion
 
@@ -95,7 +107,7 @@ namespace Assignment_ADV__1
             {
                 Console.WriteLine(value);
             }
-            Print2("Hello");
+            Print2("Testing");
 
             #endregion
 
@@ -174,12 +186,37 @@ namespace Assignment_ADV__1
             Console.WriteLine("--------------------------");
 
             #region Q16
+            //Contravariance lets you use a type made for a base class (like Animal) where one for a derived class (like Dog) is expected.
+            //The in keyword enables this on interfaces and delegates, where the type is used only as input.
+
+            Action<Animal> feedAnimal = a => Console.WriteLine("Feeding");
+            Action<Dog> feedDog = feedAnimal;
+            feedDog(new Dog());
+            #endregion
+            Console.WriteLine("--------------------------");
+            #region Q17
+            //Covariance converts from a more derived type argument to a less derived one, uses out, and applies to values that are produced.
+            //Contravariance converts in the opposite direction, uses in, and applies to values that are consumed.IEnumerable<T> is covariant, while IComparer<T> is contravariant.
+            #endregion
+            Console.WriteLine("--------------------------");
+            #region Q18
+
+            //Each closed constructed type has its own separate copy of the static members.
+            //For example a static counter in Counter<int> is independent of the one in Counter<string>.
+            //A static constructor also runs once for each closed type.
+
+            Counter<int>.Count = 5;
+            Console.WriteLine(Counter<int>.Count);
 
             #endregion
-
-
-
-
+            Console.WriteLine("--------------------------");
+            #region Q19
+            //A derived class can specify all the base class's type arguments, making it non-generic. 
+            //It can also stay generic and pass its own type parameters to the base class, or fix some arguments and leave others open.
+            //If the base class has constraints on a type parameter that is left open, the derived class must repeat them or use stricter ones.
+            #endregion
+            Console.WriteLine("--------------------------");
+          
 
 
 
